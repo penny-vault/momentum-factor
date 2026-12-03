@@ -39,9 +39,9 @@ var description string
 // (FipQuantile=0.5, MinMarketCap=1e9) implements the Gray & Vogel (2016)
 // "Quantitative Momentum" formulation.
 type MomentumFactor struct {
-	IndexName    string  `pvbt:"index" desc:"Stock index universe to select from" default:"us-tradable" suggest:"us-tradable=us-tradable|SPX=SPX|NDX=NDX"`
+	IndexName    string  `pvbt:"index" desc:"Stock index universe to select from" default:"us-tradable" suggest:"us-tradable=us-tradable|SPX=SPX|NDX=NDX" choices:"us-tradable|SPX|NDX"`
 	TopHoldings  int     `pvbt:"top-holdings" desc:"Final number of stocks to hold (after the FIP filter halves the momentum cut)" default:"50" suggest:"SP500=50|NASDAQ100=10"`
-	FipQuantile  float64 `pvbt:"fip-quantile" desc:"Of the momentum-ranked stocks, smoothest fraction by FIP to hold; 1.0 disables the FIP filter" default:"0.50" suggest:"classic=1.0|qmom=0.50"`
+	FipQuantile  float64 `pvbt:"fip-quantile" desc:"Of the momentum-ranked stocks, smoothest fraction by FIP to hold; 1.0 disables the FIP filter" default:"0.50" suggest:"classic=1.0|qmom=0.50" min:"0" max:"1"`
 	MinMarketCap float64 `pvbt:"min-market-cap" desc:"Minimum market capitalization (USD); set negative to disable" default:"1000000000" suggest:"classic=-1|qmom=1000000000"`
 	TrendFilter  bool    `pvbt:"trend-filter" desc:"When enabled, hold the cash ticker whenever VFINX 1-3-6 risk-adjusted momentum is non-positive" default:"false"`
 	CashTicker   string  `pvbt:"cash-ticker" desc:"Defensive ticker held when the trend filter is bearish" default:"BIL"`
@@ -58,8 +58,8 @@ func (s *MomentumFactor) Describe() engine.StrategyDescription {
 		ShortCode:   "mom",
 		Description: description,
 		Source:      "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x",
-		Version:     "1.1.1",
-		VersionDate: time.Date(2026, 7, 14, 0, 0, 0, 0, time.UTC),
+		Version:     "1.2.0",
+		VersionDate: time.Date(2026, 12, 2, 0, 0, 0, 0, time.UTC),
 		Schedule:    "@monthend",
 		Benchmark:   "SPY",
 	}
